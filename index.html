@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Payment form</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body class="bg-light py-5">
+    <div class="container">
+      <div class="card shadow-sm">
+      
+        <div class="card-header bg-white">
+          <h4 class="mb-0">Payment form example</h4>
+        </div>
+
+
+        <div class="card-body">
+          <div class="alert alert-danger mb-4">Some fields are missing</div>
+
+          <form>
+            <div class="row g-3 mb-2">
+              <div class="col-md-6">
+                <label for="card" class="form-label">Card #</label>
+                <input id="card" class="form-control" type="text"
+                  placeholder="XXXXXXXXXXXXXXXX"
+                  inputmode="numeric" autocomplete="cc-number"
+                  pattern="\d{13,19}" title="Card number must be 13–19 digits"
+                  required>
+                <div class="invalid-feedback">Please enter a 13–19 digit card number.</div>
+              </div>
+
+              <div class="col-md-3">
+                <label for="cvc" class="form-label">CVC #</label>
+                <input id="cvc" class="form-control" type="text"
+                  placeholder="000" inputmode="numeric" autocomplete="cc-csc"
+                  pattern="\d{3,4}" title="CVC must be 3 or 4 digits" required>
+                <div class="invalid-feedback">Required 3–4 digit CVC.</div>
+              </div>
+
+              <div class="col-md-3">
+                <label for="amount" class="form-label">Amount</label>
+                <div class="input-group has-validation">
+                  <span class="input-group-text">$</span>
+                  <input id="amount" class="form-control" type="number"
+                    min="0.01" step="0.01" placeholder="Amount" required>
+                  <div class="invalid-feedback">Enter a valid amount.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="row g-3 mb-2">
+              <div class="col-md-6">
+                <label for="firstname" class="form-label">First Name</label>
+                <input id="firstname" class="form-control" type="text" required>
+                <div class="invalid-feedback">First name is required.</div>
+              </div>
+              <div class="col-md-6">
+                <label for="lastname" class="form-label">Last Name</label>
+                <input id="lastname" class="form-control" type="text" required>
+                <div class="invalid-feedback">Last name is required.</div>
+              </div>
+            </div>
+
+            <div class="row g-3 mb-3">
+              <div class="col-md-4">
+                <label for="city" class="form-label">City</label>
+                <input id="city" class="form-control" type="text" required>
+                <div class="invalid-feedback">City is required.</div>
+              </div>
+
+              <div class="col-md-4">
+                <label for="state" class="form-label">State</label>
+                <select id="state" class="form-select" required>
+                  <option value="">Pick a state</option>
+                  <option>NY</option><option>CA</option><option>TX</option><option>FL</option>
+                </select>
+                <div class="invalid-feedback">Please select a state.</div>
+              </div>
+
+              <div class="col-md-4">
+                <label for="zip" class="form-label">Postal Code</label>
+                <input id="zip" class="form-control" type="text"
+                  inputmode="numeric" pattern="\d{5}" title="5-digit ZIP code"
+                  required>
+                <div class="invalid-feedback">5-digit postal code required.</div>
+              </div>
+            </div>
+
+            <div class="row g-3 mb-4">
+
+              <div class="col-md-6">
+                <label class="form-label">We accept:</label>
+                <div class="d-flex flex-wrap gap-3">
+                  <div class="form-check d-flex align-items-center">
+                    <input class="form-check-input me-1" type="radio" name="cardType" id="visa" required>
+                    <label class="form-check-label d-flex align-items-center small" for="visa">
+                      <img src="https://img.icons8.com/color/48/visa.png" alt="Visa" width="20">
+                      <span class="ms-1 small">Visa</span>
+                    </label>
+                  </div>
+                  <div class="form-check d-flex align-items-center">
+                    <input class="form-check-input me-1" type="radio" name="cardType" id="mc" required>
+                    <label class="form-check-label d-flex align-items-center small" for="mc">
+                      <img src="https://img.icons8.com/color/48/mastercard-logo.png" alt="MasterCard" width="20">
+                      <span class="ms-1 small">MasterCard</span>
+                    </label>
+                  </div>
+                  <div class="form-check d-flex align-items-center">
+                    <input class="form-check-input me-1" type="radio" name="cardType" id="amex" required>
+                    <label class="form-check-label d-flex align-items-center small" for="amex">
+                      <img src="https://img.icons8.com/color/48/amex.png" alt="AmEx" width="20">
+                      <span class="ms-1 small">AmEx</span>
+                    </label>
+                  </div>
+                  <div class="form-check d-flex align-items-center">
+                    <input class="form-check-input me-1" type="radio" name="cardType" id="discover" required>
+                    <label class="form-check-label d-flex align-items-center small" for="discover">
+                      <img src="https://img.icons8.com/color/48/discover.png" alt="Discover" width="20">
+                      <span class="ms-1 small">Discover</span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <label for="message" class="form-label">Message</label>
+                <textarea id="message" class="form-control" rows="3" placeholder="Add any notes here."></textarea>
+                <div class="form-text">Please include any special instructions.</div>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <div class="card-footer bg-light">
+          <div class="d-flex justify-content-end">
+            <button type="reset" class="btn btn-secondary me-2">Cancel</button>
+            <button type="submit" class="btn btn-primary">Send</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
